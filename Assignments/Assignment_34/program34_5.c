@@ -1,0 +1,42 @@
+
+#include<stdio.h>
+
+//////////////////////////////////////////////////////////
+//
+//  Function name : Mult
+//  Input         : 523
+//  Output        : 30
+//  Description   : Write a recursive program which accepts
+//                  number from user and return its product of digits.
+//  Date          : 15/12/2026
+//  Author        : Trupti Raviraj Pawar
+//
+//////////////////////////////////////////////////////////
+
+int Mult(int iNo)
+{
+    int iDigit = 0;
+
+    if(iNo == 0)
+    {
+        return 1;
+    }
+
+    iDigit = iNo % 10;
+
+    return iDigit * Mult(iNo / 10);
+}
+
+int main()
+{
+    int iValue = 0, iRet = 0;
+
+    printf("Enter number : ");
+    scanf("%d", &iValue);
+
+    iRet = Mult(iValue);
+
+    printf("%d", iRet);
+
+    return 0;
+}
